@@ -5,7 +5,7 @@
  */
 
 // Assuming you have jf framework and database connection set up
-require_once 'path/to/jf/autoload.php';
+require_once __DIR__ . '/vendor/jf/autoload.php';
 
 class WeatherApp
 {
@@ -20,10 +20,10 @@ class WeatherApp
      */
     private function getWeatherInfo($id = null)
     {
-        if ($id == null) {
-            return \jf::SQL("SELECT * FROM ".self::TABLE_NAME);
+        if ($id === null) {
+            return \jf::SQL("SELECT station, name, temperature, humidity, pressure, wind_speed, location, wind_direction, last_updated FROM ".self::TABLE_NAME);
         } else {
-            return \jf::SQL("SELECT * FROM ".self::TABLE_NAME. " WHERE station = ".$id);
+            return \jf::SQL("SELECT station, name, temperature, humidity, pressure, wind_speed, location, wind_direction, last_updated FROM ".self::TABLE_NAME. " WHERE station = ?", [$id]);
         }
     }
     
